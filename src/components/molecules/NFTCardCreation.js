@@ -25,7 +25,7 @@ const useStyles = makeStyles({
 
 const defaultFileUrl = 'https://miro.medium.com/max/250/1*DSNfSDcOe33E2Aup1Sww2w.jpeg'
 
-export default function NFTCardCreation ({ addNFTToList }) {
+export default function NFTCardCreation({ addNFTToList }) {
   const [file, setFile] = useState(null)
   const [fileUrl, setFileUrl] = useState(defaultFileUrl)
   const classes = useStyles()
@@ -33,7 +33,7 @@ export default function NFTCardCreation ({ addNFTToList }) {
   const { nftContract } = useContext(Web3Context)
   const [isLoading, setIsLoading] = useState(false)
 
-  async function createNft (metadataUrl) {
+  async function createNft(metadataUrl) {
     const transaction = await nftContract.mintToken(metadataUrl)
     const tx = await transaction.wait()
     const event = tx.events[0]
@@ -41,7 +41,7 @@ export default function NFTCardCreation ({ addNFTToList }) {
     return tokenId
   }
 
-  function createNFTFormDataFile (name, description, file) {
+  function createNFTFormDataFile(name, description, file) {
     const formData = new FormData()
     formData.append('name', name)
     formData.append('description', description)
@@ -49,7 +49,7 @@ export default function NFTCardCreation ({ addNFTToList }) {
     return formData
   }
 
-  async function uploadFileToIPFS (formData) {
+  async function uploadFileToIPFS(formData) {
     const { data } = await axios.post('/api/upload', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
@@ -57,13 +57,13 @@ export default function NFTCardCreation ({ addNFTToList }) {
     return data.url
   }
 
-  async function onFileChange (event) {
+  async function onFileChange(event) {
     if (!event.target.files[0]) return
     setFile(event.target.files[0])
     setFileUrl(URL.createObjectURL(event.target.files[0]))
   }
 
-  async function onSubmit ({ name, description }) {
+  async function onSubmit({ name, description }) {
     try {
       if (!file || isLoading) return
       setIsLoading(true)
@@ -90,12 +90,12 @@ export default function NFTCardCreation ({ addNFTToList }) {
         />
       </label>
       <input
-          style={{ display: 'none' }}
-          type="file"
-          name="file"
-          id="file-input"
-          onChange={onFileChange}
-        />
+        style={{ display: 'none' }}
+        type="file"
+        name="file"
+        id="file-input"
+        onChange={onFileChange}
+      />
       <CardContent sx={{ paddingBottom: 0 }}>
         <TextField
           id="name-input"
@@ -108,7 +108,7 @@ export default function NFTCardCreation ({ addNFTToList }) {
           disabled={isLoading}
           {...register('name')}
         />
-         <TextField
+        <TextField
           id="description-input"
           label="Description"
           name="description"

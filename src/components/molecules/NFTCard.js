@@ -54,13 +54,13 @@ const useStyles = makeStyles({
   }
 })
 
-async function getAndSetListingFee (marketplaceContract, setListingFee) {
+async function getAndSetListingFee(marketplaceContract, setListingFee) {
   if (!marketplaceContract) return
   const listingFee = await marketplaceContract.getListingFee()
   setListingFee(ethers.utils.formatUnits(listingFee, 'ether'))
 }
 
-export default function NFTCard ({ nft, action, updateNFT }) {
+export default function NFTCard({ nft, action, updateNFT }) {
   const { setModalNFT, setIsModalOpen } = useContext(NFTModalContext)
   const { nftContract, marketplaceContract, hasWeb3 } = useContext(Web3Context)
   const [isHovered, setIsHovered] = useState(false)
@@ -94,11 +94,11 @@ export default function NFTCard ({ nft, action, updateNFT }) {
     },
     none: {
       text: '',
-      method: () => {}
+      method: () => { }
     }
   }
 
-  async function buyNft (nft) {
+  async function buyNft(nft) {
     const price = ethers.utils.parseUnits(nft.price.toString(), 'ether')
     const transaction = await marketplaceContract.createMarketSale(nftContract.address, nft.marketItemId, {
       value: price
@@ -107,20 +107,20 @@ export default function NFTCard ({ nft, action, updateNFT }) {
     updateNFT()
   }
 
-  async function cancelNft (nft) {
+  async function cancelNft(nft) {
     const transaction = await marketplaceContract.cancelMarketItem(nftContract.address, nft.marketItemId)
     await transaction.wait()
     updateNFT()
   }
 
-  async function approveNft (nft) {
+  async function approveNft(nft) {
     const approveTx = await nftContract.approve(marketplaceContract.address, nft.tokenId)
     await approveTx.wait()
     updateNFT()
     return approveTx
   }
 
-  async function sellNft (nft) {
+  async function sellNft(nft) {
     if (!newPrice) {
       setPriceError(true)
       return
@@ -134,12 +134,12 @@ export default function NFTCard ({ nft, action, updateNFT }) {
     return transaction
   }
 
-  function handleCardImageClick () {
+  function handleCardImageClick() {
     setModalNFT(nft)
     setIsModalOpen(true)
   }
 
-  async function onClick (nft) {
+  async function onClick(nft) {
     try {
       setIsLoading(true)
       await actions[action].method(nft)
@@ -156,7 +156,7 @@ export default function NFTCard ({ nft, action, updateNFT }) {
       raised={isHovered}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      >
+    >
       <CardMedia
         className={classes.media}
         alt={name}
@@ -165,7 +165,7 @@ export default function NFTCard ({ nft, action, updateNFT }) {
       />
 
       <CardContent className={classes.cardContent} >
-        <NFTName name={name}/>
+        <NFTName name={name} />
         <NFTDescription description={description} />
         <Divider className={classes.firstDivider} />
         <Box className={classes.addressesAndPrice}>
@@ -174,8 +174,8 @@ export default function NFTCard ({ nft, action, updateNFT }) {
           </div>
           <div className={classes.priceContainer}>
             {action === 'sell'
-              ? <PriceTextField listingFee={listingFee} error={priceError} disabled={isLoading} onChange={e => setPrice(e.target.value)}/>
-              : <NFTPrice nft={nft}/>
+              ? <PriceTextField listingFee={listingFee} error={priceError} disabled={isLoading} onChange={e => setPrice(e.target.value)} />
+              : <NFTPrice nft={nft} />
             }
           </div>
         </Box>

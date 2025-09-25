@@ -14,6 +14,7 @@ export default function CreatorDashboard () {
   const [hasWindowEthereum, setHasWindowEthereum] = useState(false)
 
   useEffect(() => {
+    console.log("mynfts");
     setHasWindowEthereum(window.ethereum)
   }, [])
 
@@ -22,7 +23,11 @@ export default function CreatorDashboard () {
   }, [account, isReady])
 
   async function loadNFTs () {
+    console.log("loadNFTs");
+    console.log('isready: ',isReady);
+    console.log('hasWeb3: ',hasWeb3);
     if (!isReady || !hasWeb3) return <></>
+
     const myUniqueCreatedAndOwnedTokenIds = await getUniqueOwnedAndCreatedTokenIds(nftContract)
     const myNfts = await Promise.all(myUniqueCreatedAndOwnedTokenIds.map(
       mapCreatedAndOwnedTokenIdsAsMarketItems(marketplaceContract, nftContract, account)

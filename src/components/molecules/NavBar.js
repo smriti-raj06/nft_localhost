@@ -23,6 +23,7 @@ const pages = [
 
 const NavBar = () => {
   const { account } = useContext(Web3Context)
+  console.log(account);
   const logo = '🖼️'
 
   return (
@@ -38,9 +39,9 @@ const NavBar = () => {
             {logo}
           </Typography>
           <Box sx={{ flexGrow: 1, display: 'flex' }}>
-            {pages.map(({ title, href }) => <NavItem title={title} href={href} key={title}/>)}
+            {pages.map(({ title, href }) => <NavItem title={title} href={href} key={title} />)}
           </Box>
-          {account ? <ConnectedAccountAddress account={account}/> : <ConnectButton />}
+          {account ? <ConnectedAccountAddress account={account} /> : <ConnectButton />}
         </Toolbar>
       </Container>
     </AppBar>

@@ -1,6 +1,5 @@
 module.exports = {
-  reactStrictMode: true,
-  swcMinify: false,
+  reactStrictMode: false,
   images: {
     domains: ['ipfs.io']
   }

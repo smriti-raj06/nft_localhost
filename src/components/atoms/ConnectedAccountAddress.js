@@ -4,16 +4,22 @@ import NavItem from './NavItem'
 
 // export default function ConnectedAccountAddress ({ account }) {
 //  // const accountUrl = `${chains.polygonMumbaiTestnet.explorers[0].url}/address/${account}`
-  
+
 // //  const accountUrl = 'https://sepolia.etherscan.io/address/${account}'
 // //  const accountUrl = `https://www.oklink.com/amoy/address/${account}`
 //  const accountUrl = `${chains.polygonAmoyTestnet.explorers[0].url}/address/${account}`
 
 //  return <NavItem title={shortenAddress(account)} href={accountUrl} openNewTab={true}/>
 // }
-export default function ConnectedAccountAddress({ account }) {
-  // Use Sepolia explorer instead of Amoy
-  const accountUrl = `${chains.sepoliaTestnet.explorers[0].url}/address/${account}`
+// export default function ConnectedAccountAddress({ account }) {
+//     // Use Sepolia explorer instead of Amoy
+//     const accountUrl = `${chains.sepoliaTestnet.explorers[0].url}/address/${account}`
 
-  return <NavItem title={shortenAddress(account)} href={accountUrl} openNewTab={true} />
+//     return <NavItem title={shortenAddress(account)} href={accountUrl} openNewTab={true} />
+// }
+export default function ConnectedAccountAddress({ account }) {
+    // Localhost doesn't have an explorer, so just link to localhost
+    const accountUrl = `http://localhost:8545/address/${account}`; // optional, can be just '#'
+
+    return <NavItem title={shortenAddress(account)} href={accountUrl} openNewTab={true} />;
 }

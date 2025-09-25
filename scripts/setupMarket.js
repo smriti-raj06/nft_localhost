@@ -29,8 +29,16 @@ function delay(ms) {
 
 async function setupMarket (marketplaceAddress, nftAddress) {
   const networkName = hre.network.name.toUpperCase()
-  marketplaceAddress = marketplaceAddress || process.env[`MARKETPLACE_CONTRACT_ADDRESS_${networkName}`]
-  nftAddress = nftAddress || process.env[`NFT_CONTRACT_ADDRESS_${networkName}`]
+  marketplaceAddress =
+  marketplaceAddress ||
+  process.env[`MARKETPLACE_CONTRACT_ADDRESS_${networkName}`] ||
+  process.env[`MARKETPLACE_CONTRACT_ADDRESS_LOCALHOST`];
+  // marketplaceAddress = marketplaceAddress || process.env[`MARKETPLACE_CONTRACT_ADDRESS_${networkName}`]
+  nftAddress =
+  nftAddress ||
+  process.env[`NFT_CONTRACT_ADDRESS_${networkName}`] ||
+  process.env[`NFT_CONTRACT_ADDRESS_LOCALHOST`];
+  // nftAddress = nftAddress || process.env[`NFT_CONTRACT_ADDRESS_${networkName}`]
 
   console.log('marketplace_address: ', marketplaceAddress);
   const marketplaceContract = await hre.ethers.getContractAt('Marketplace', marketplaceAddress)

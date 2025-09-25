@@ -1,7 +1,7 @@
 import { Paper, Typography } from '@mui/material'
 import Link from "next/link"
 
-export default function LowOnBalanceTip () {
+export default function LowOnBalanceTip() {
   return (
     <Paper
       elevation={3}
